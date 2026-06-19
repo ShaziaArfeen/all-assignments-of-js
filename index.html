@@ -2,14 +2,297 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <script src="app.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+  <!-- Chapter no 43-48 -->
+  <!-- Problem no 1 -->
+  <a href="#" onclick="clickAlert()">Click this link</a>
 
+  <!-- Problem no 2 -->
+  <h2>Mobile Phone lookup</h2>
+  <img src="iphone.jpg" width="100" onclick="purchaseAlert('iPhone')" alt="iPhone">
+  <img src="galaxy.jpg" width="100" onclick="purchaseAlert('Galaxy S6')" alt="Galaxy">
+  <img src="v10.jpg" width="100" onclick="purchaseAlert('V10')" alt="V10">
+
+  <!-- Problem no 3 -->
+  <table border="1">
+    <tr>
+      <th>Index</th>
+      <th>Name</th>
+      <th>Class</th>
+      <th>Action</th>
+    </tr>
+    <tr>
+      <td>0</td>
+      <td>Jhone</td>
+      <td>10</td>
+      <td><button onclick="deleteRow(this)">Delete</button></td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Doe</td>
+      <td>9</td>
+      <td><button onclick="deleteRow(this)">Delete</button></td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Mark</td>
+      <td>10</td>
+      <td><button onclick="deleteRow(this)">Delete</button></td>
+    </tr>
+  </table>
+
+  <!-- Problem no 4 -->
+  <img src="pic1.jpg" id="hoverImage" width="200" onmouseover="changeImage('pic2.jpg')"
+    onmouseout="changeImage('pic1.jpg')">
+
+  <!-- Problem no 5 -->
+  <h1>Value: <span id="counterValue">0</span></h1>
+
+  <button onclick="handleCounter('increase')">Increase</button>
+  <button onclick="handleCounter('decrease')">Decrease</button>
+
+
+  <script src="app.js"></script>
 </body>
 
 </html>
+
+<!-- Chapter no 49-52 -->
+ <!-- Problem no  1 -->
+  <form id="signupForm" onsubmit="displayData(event)">
+    <input type="text" id="username" placeholder="Enter Username" required><br><br>
+    <input type="email" id="email" placeholder="Enter Email" required><br><br>
+    <button type="submit">Sign Up</button>
+</form>
+
+<div id="result"></div>
+
+<!-- // Problem no 2 -->
+ <p>
+    This is a super fast laptop. 
+    <span id="moreText" style="display: none;">It has 16GB RAM, 512GB SSD, and an amazing battery life.</span>
+</p>
+<button id="readMoreBtn" onclick="toggleText()">Read more</button>
+
+<!-- Problem no 3 -->
+<h3>Add Student</h3>
+<form onsubmit="addStudent(event)">
+    <input type="text" id="studName" placeholder="Student Name" required>
+    <input type="text" id="studClass" placeholder="Class" required>
+    <button type="submit">Add</button>
+</form>
+
+<table border="1" id="studentTable" style="margin-top: 20px; width: 50%;">
+    <tr><th>Name</th><th>Class</th><th>Actions</th></tr>
+</table>
+
+<div id="editFormContainer" style="display: none; margin-top: 20px; background: #f4f4f4; padding: 10px;">
+    <h3>Edit Record</h3>
+    <input type="text" id="editName">
+    <input type="text" id="editClass">
+    <button onclick="saveEdit()">Save</button>
+</div>
+
+
+<!-- Chapter no 58-67 -->
+ <!-- Problem no 1 -->
+
+ <div>
+    <h1> DOM </h1>
+    <div id="form-content" class="content">
+        <label for="first-name">First Name</label>
+        <input type="text" id="first-name" />
+        <label for="last-name">Last Name</label>
+        <input type="text" id="last-name" />
+        <label for="email">Email</label>
+        <input type="text" id="email" />
+    </div>
+    <div id="main-content" class="content">
+        <p class="render"> First Name: Alex</p>
+        <p class="render" id="lastName">Last Name: Bank</p>
+        <p class="render"> Email: alexbank@example.com</p>
+        <p class="render"> Country: Pakistan </p>
+        <p class="render"> contact: +92 300 1234567</p>
+    </div>
+</div>
+
+<!-- Chapter Objects -->
+
+
+
+<h1>JavaScript Objects Assignment</h1>
+
+<div id="output"></div>
+
+<script src="app.js"></script>
+
+
+
+<!-- i -->
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Scientific Calculator</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: radial-gradient(circle at top, #0f2027, #203a43, #2c5364);
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  .calculator {
+    background: rgba(0,0,0,0.85);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px #00f7ff55;
+    width: 320px;
+    backdrop-filter: blur(10px);
+    animation: fadeIn 0.6s ease;
+  }
+
+  @keyframes fadeIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .screen {
+    width: 100%;
+    height: 70px;
+    background: black;
+    color: #00f7ff;
+    font-size: 30px;
+    text-align: right;
+    padding: 10px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    overflow-x: auto;
+    box-shadow: inset 0 0 10px #00f7ff;
+  }
+
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  button {
+    padding: 14px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 10px #00f7ff;
+  }
+
+  .number { background: #111; color: #fff; }
+  .operator { background: #ff00aa; color: white; }
+  .equal { background: #00ffcc; color: black; grid-column: span 2; }
+  .clear { background: #ff3b30; color: white; }
+  .back { background: #ffaa00; }
+  .sci { background: #444; color: #0ff; }
+</style>
+</head>
+<body>
+
+<div class="calculator">
+  <div id="screen" class="screen">0</div>
+
+  <div class="buttons">
+    <button class="clear" onclick="clearScreen()">C</button>
+    <button class="back" onclick="backspace()">⌫</button>
+    <button class="operator" onclick="append('/')">÷</button>
+    <button class="operator" onclick="append('*')">×</button>
+
+    <button class="sci" onclick="append('Math.sin(')">sin</button>
+    <button class="sci" onclick="append('Math.cos(')">cos</button>
+    <button class="sci" onclick="append('Math.tan(')">tan</button>
+    <button class="operator" onclick="append('-')">−</button>
+
+    <button class="number" onclick="append('7')">7</button>
+    <button class="number" onclick="append('8')">8</button>
+    <button class="number" onclick="append('9')">9</button>
+    <button class="operator" onclick="append('+')">+</button>
+
+    <button class="number" onclick="append('4')">4</button>
+    <button class="number" onclick="append('5')">5</button>
+    <button class="number" onclick="append('6')">6</button>
+    <button class="equal" onclick="calculate()">=</button>
+
+    <button class="number" onclick="append('1')">1</button>
+    <button class="number" onclick="append('2')">2</button>
+    <button class="number" onclick="append('3')">3</button>
+
+    <button class="number" onclick="append('0')">0</button>
+    <button class="number" onclick="append('.')">.</button>
+  </div>
+</div>
+
+<script>
+  let screen = document.getElementById("screen");
+
+  function append(value) {
+    const current = screen.innerText;
+    const operators = ['+', '-', '*', '/'];
+
+    if (operators.includes(value) && operators.includes(current.slice(-1))) {
+      screen.innerText = current.slice(0, -1) + value;
+      return;
+    }
+
+    if (current === "0") screen.innerText = value;
+    else screen.innerText += value;
+  }
+
+  function clearScreen() {
+    screen.innerText = "0";
+  }
+
+  function backspace() {
+    let text = screen.innerText;
+    screen.innerText = text.length > 1 ? text.slice(0, -1) : "0";
+  }
+
+  function calculate() {
+    try {
+      let result = eval(screen.innerText);
+      screen.innerText = parseFloat(result.toFixed(8));
+    } catch {
+      screen.innerText = "Error";
+    }
+  }
+
+  // Keyboard support
+  document.addEventListener("keydown", (e) => {
+    if (!isNaN(e.key) || ['+', '-', '*', '/', '.'].includes(e.key)) {
+      append(e.key);
+    } else if (e.key === 'Enter') {
+      calculate();
+    } else if (e.key === 'Backspace') {
+      backspace();
+    } else if (e.key === 'Escape') {
+      clearScreen();
+    }
+  });
+</script>
+
+</body>
+</html> -->

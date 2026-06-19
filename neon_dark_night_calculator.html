@@ -1,0 +1,454 @@
+
+<!-- <style>
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+  .calc-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 620px;
+    background: radial-gradient(ellipse at 30% 20%, #0d0221 0%, #060913 50%, #000005 100%);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--d, 3s) ease-in-out infinite alternate;
+    opacity: var(--o, 0.6);
+  }
+
+  @keyframes twinkle {
+    from { opacity: var(--o, 0.4); transform: scale(1); }
+    to { opacity: calc(var(--o, 0.4) * 0.3); transform: scale(0.7); }
+  }
+
+  .aurora {
+    position: absolute;
+    top: -60px;
+    left: -20%;
+    width: 140%;
+    height: 220px;
+    background: linear-gradient(180deg,
+      transparent 0%,
+      rgba(0,220,180,0.04) 30%,
+      rgba(100,60,220,0.06) 60%,
+      transparent 100%
+    );
+    animation: aurora-drift 8s ease-in-out infinite alternate;
+    filter: blur(20px);
+    pointer-events: none;
+  }
+
+  @keyframes aurora-drift {
+    from { transform: translateX(-5%) skewX(-3deg); opacity: 0.6; }
+    to { transform: translateX(5%) skewX(3deg); opacity: 1; }
+  }
+
+  .calculator {
+    font-family: 'Share Tech Mono', 'Courier New', monospace;
+    background: rgba(6, 8, 24, 0.92);
+    border: 1px solid rgba(80, 220, 200, 0.2);
+    border-radius: 20px;
+    padding: 20px;
+    width: 300px;
+    position: relative;
+    backdrop-filter: blur(12px);
+    box-shadow:
+      0 0 0 1px rgba(80,200,255,0.08),
+      0 0 40px rgba(0,200,180,0.08),
+      0 24px 64px rgba(0,0,0,0.8);
+  }
+
+  .calc-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(80,220,200,0.1);
+  }
+
+  .calc-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: rgba(80,220,200,0.4);
+    box-shadow: 0 0 6px rgba(80,220,200,0.6);
+  }
+
+  .calc-title {
+    font-size: 10px;
+    color: rgba(80,220,200,0.4);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-left: auto;
+  }
+
+  .screen-wrap {
+    background: rgba(0,0,0,0.7);
+    border: 1px solid rgba(80,220,200,0.15);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .screen-scanline {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,220,180,0.015) 2px,
+      rgba(0,220,180,0.015) 4px
+    );
+    pointer-events: none;
+  }
+
+  .screen-expr {
+    font-size: 11px;
+    color: rgba(80,220,200,0.4);
+    min-height: 16px;
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .screen-main {
+    font-size: 32px;
+    color: #7fffee;
+    text-align: right;
+    letter-spacing: 2px;
+    text-shadow: 0 0 12px rgba(80,255,220,0.5), 0 0 30px rgba(80,255,220,0.2);
+    min-height: 42px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .screen-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 28px;
+    background: #7fffee;
+    margin-left: 2px;
+    vertical-align: middle;
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink {
+    0%,100% { opacity: 1; } 50% { opacity: 0; }
+  }
+
+  .mode-row {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+
+  .mode-btn {
+    flex: 1;
+    font-family: inherit;
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 5px 4px;
+    border-radius: 6px;
+    border: 1px solid rgba(80,220,200,0.15);
+    background: transparent;
+    color: rgba(80,220,200,0.35);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+
+  .mode-btn.active {
+    background: rgba(80,220,200,0.1);
+    border-color: rgba(80,220,200,0.4);
+    color: #7fffee;
+    text-shadow: 0 0 8px rgba(80,255,220,0.5);
+  }
+
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .btn {
+    font-family: inherit;
+    font-size: 13px;
+    padding: 13px 6px;
+    border-radius: 10px;
+    border: 1px solid;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.5px;
+  }
+
+  .btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.12) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  .btn:active::after { opacity: 1; transform: scale(0.9); }
+  .btn:active { transform: scale(0.94); }
+
+  .btn-num {
+    background: rgba(10, 12, 30, 0.9);
+    border-color: rgba(80, 120, 180, 0.2);
+    color: rgba(180, 210, 255, 0.85);
+  }
+  .btn-num:hover {
+    border-color: rgba(80, 160, 255, 0.4);
+    color: #b4d2ff;
+    background: rgba(20, 30, 70, 0.9);
+    box-shadow: 0 0 10px rgba(80,160,255,0.15);
+  }
+
+  .btn-op {
+    background: rgba(80, 0, 120, 0.3);
+    border-color: rgba(160, 80, 255, 0.3);
+    color: rgba(200, 150, 255, 0.9);
+  }
+  .btn-op:hover {
+    background: rgba(100, 20, 160, 0.4);
+    border-color: rgba(180, 100, 255, 0.5);
+    color: #d0aaff;
+    box-shadow: 0 0 12px rgba(160,80,255,0.2);
+  }
+
+  .btn-sci {
+    background: rgba(0, 40, 60, 0.5);
+    border-color: rgba(0, 200, 200, 0.2);
+    color: rgba(80, 220, 200, 0.7);
+    font-size: 11px;
+  }
+  .btn-sci:hover {
+    background: rgba(0, 60, 80, 0.6);
+    border-color: rgba(0, 220, 220, 0.4);
+    color: #50dcc8;
+    box-shadow: 0 0 10px rgba(0,220,200,0.15);
+  }
+
+  .btn-clear {
+    background: rgba(120, 0, 30, 0.35);
+    border-color: rgba(255, 60, 80, 0.3);
+    color: rgba(255, 120, 130, 0.9);
+  }
+  .btn-clear:hover {
+    background: rgba(160, 0, 40, 0.45);
+    border-color: rgba(255, 80, 100, 0.5);
+    color: #ff8890;
+    box-shadow: 0 0 12px rgba(255,60,80,0.2);
+  }
+
+  .btn-back {
+    background: rgba(80, 50, 0, 0.4);
+    border-color: rgba(255, 180, 0, 0.25);
+    color: rgba(255, 200, 80, 0.8);
+  }
+  .btn-back:hover {
+    border-color: rgba(255, 200, 60, 0.45);
+    color: #ffc840;
+    box-shadow: 0 0 10px rgba(255,180,0,0.15);
+  }
+
+  .btn-eq {
+    background: linear-gradient(135deg, rgba(0,180,140,0.3), rgba(0,120,200,0.3));
+    border-color: rgba(0,220,180,0.4);
+    color: #40ffe8;
+    grid-column: span 2;
+    font-size: 20px;
+    text-shadow: 0 0 10px rgba(80,255,220,0.4);
+  }
+  .btn-eq:hover {
+    background: linear-gradient(135deg, rgba(0,200,160,0.4), rgba(0,140,220,0.4));
+    border-color: rgba(0,240,200,0.6);
+    box-shadow: 0 0 18px rgba(0,220,180,0.25);
+  }
+
+  .btn-zero { grid-column: span 2; }
+</style>
+
+<div class="calc-wrap">
+  <div class="stars" id="stars"></div>
+  <div class="aurora"></div>
+
+  <div class="calculator">
+    <div class="calc-header">
+      <div class="calc-dot"></div>
+      <div class="calc-dot" style="opacity:0.5"></div>
+      <div class="calc-dot" style="opacity:0.25"></div>
+      <span class="calc-title">Night Calc</span>
+    </div>
+
+    <div class="screen-wrap">
+      <div class="screen-scanline"></div>
+      <div class="screen-expr" id="expr"></div>
+      <div class="screen-main" id="screen">0<span class="screen-cursor"></span></div>
+    </div>
+
+    <div class="mode-row">
+      <button class="mode-btn active" id="mode-deg" onclick="setMode('deg')">DEG</button>
+      <button class="mode-btn" id="mode-rad" onclick="setMode('rad')">RAD</button>
+      <button class="mode-btn" onclick="addSci('Math.PI')">π</button>
+      <button class="mode-btn" onclick="addSci('Math.E')">e</button>
+    </div>
+
+    <div class="buttons">
+      <button class="btn btn-clear" onclick="clearAll()">AC</button>
+      <button class="btn btn-back" onclick="backspace()">⌫</button>
+      <button class="btn btn-sci" onclick="addSci('Math.sqrt(')">√</button>
+      <button class="btn btn-sci" onclick="addSci('Math.pow(',')')">xʸ</button>
+
+      <button class="btn btn-sci" onclick="addSci('Math.sin(')">sin</button>
+      <button class="btn btn-sci" onclick="addSci('Math.cos(')">cos</button>
+      <button class="btn btn-sci" onclick="addSci('Math.tan(')">tan</button>
+      <button class="btn btn-sci" onclick="addSci('Math.log(')">log</button>
+
+      <button class="btn btn-num" onclick="append('7')">7</button>
+      <button class="btn btn-num" onclick="append('8')">8</button>
+      <button class="btn btn-num" onclick="append('9')">9</button>
+      <button class="btn btn-op" onclick="append('/')" >÷</button>
+
+      <button class="btn btn-num" onclick="append('4')">4</button>
+      <button class="btn btn-num" onclick="append('5')">5</button>
+      <button class="btn btn-num" onclick="append('6')">6</button>
+      <button class="btn btn-op" onclick="append('*')">×</button>
+
+      <button class="btn btn-num" onclick="append('1')">1</button>
+      <button class="btn btn-num" onclick="append('2')">2</button>
+      <button class="btn btn-num" onclick="append('3')">3</button>
+      <button class="btn btn-op" onclick="append('-')">−</button>
+
+      <button class="btn btn-num btn-zero" onclick="append('0')">0</button>
+      <button class="btn btn-num" onclick="append('.')">.</button>
+      <button class="btn btn-op" onclick="append('+')">+</button>
+
+      <button class="btn btn-sci" onclick="append('(')"> ( </button>
+      <button class="btn btn-sci" onclick="append(')')"> ) </button>
+      <button class="btn btn-eq" onclick="calculate()">=</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const screenEl = document.getElementById('screen');
+  const exprEl = document.getElementById('expr');
+  let expr = '';
+  let justCalc = false;
+  let mode = 'deg';
+
+  function genStars() {
+    const c = document.getElementById('stars');
+    for (let i = 0; i < 80; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const sz = Math.random() * 1.8 + 0.5;
+      s.style.cssText = `
+        width:${sz}px;height:${sz}px;
+        left:${Math.random()*100}%;top:${Math.random()*100}%;
+        --d:${(Math.random()*4+2).toFixed(1)}s;
+        --o:${(Math.random()*0.5+0.2).toFixed(2)};
+        animation-delay:${(Math.random()*5).toFixed(1)}s;
+      `;
+      c.appendChild(s);
+    }
+  }
+  genStars();
+
+  function setMode(m) {
+    mode = m;
+    document.getElementById('mode-deg').classList.toggle('active', m==='deg');
+    document.getElementById('mode-rad').classList.toggle('active', m==='rad');
+  }
+
+  function updateDisplay(val, expression) {
+    exprEl.textContent = expression || '';
+    screenEl.innerHTML = val + '<span class="screen-cursor"></span>';
+  }
+
+  function append(v) {
+    const ops = ['+','-','*','/'];
+    if (justCalc && !isNaN(v) && v !== '.') { expr = ''; }
+    if (justCalc && ops.includes(v)) {}
+    justCalc = false;
+
+    if (expr === '' && ops.includes(v) && v !== '-') return;
+    if (ops.includes(v) && ops.includes(expr.slice(-1))) {
+      expr = expr.slice(0,-1) + v;
+    } else {
+      expr += v;
+    }
+    updateDisplay(expr || '0', '');
+  }
+
+  function addSci(fn, extra) {
+    if (justCalc) justCalc = false;
+    if (fn === 'Math.PI') { expr += Math.PI.toFixed(8); updateDisplay(expr,''); return; }
+    if (fn === 'Math.E') { expr += Math.E.toFixed(8); updateDisplay(expr,''); return; }
+    expr += fn;
+    updateDisplay(expr, '');
+  }
+
+  function clearAll() {
+    expr = '';
+    justCalc = false;
+    updateDisplay('0', '');
+  }
+
+  function backspace() {
+    if (justCalc) { clearAll(); return; }
+    expr = expr.slice(0,-1);
+    updateDisplay(expr || '0', '');
+  }
+
+  function calculate() {
+    if (!expr) return;
+    let toEval = expr;
+    if (mode === 'deg') {
+      toEval = toEval
+        .replace(/Math\.sin\(/g, 'Math.sin(Math.PI/180*')
+        .replace(/Math\.cos\(/g, 'Math.cos(Math.PI/180*')
+        .replace(/Math\.tan\(/g, 'Math.tan(Math.PI/180*');
+    }
+    try {
+      let result = Function('"use strict"; return (' + toEval + ')')();
+      let displayed = parseFloat(result.toFixed(10)).toString();
+      exprEl.textContent = expr + ' =';
+      expr = displayed;
+      screenEl.innerHTML = displayed + '<span class="screen-cursor"></span>';
+      justCalc = true;
+    } catch {
+      exprEl.textContent = expr;
+      screenEl.innerHTML = 'Error<span class="screen-cursor"></span>';
+      expr = '';
+      justCalc = false;
+    }
+  }
+
+  document.addEventListener('keydown', e => {
+    if (!isNaN(e.key) || ['+','-','*','/','.',')','('].includes(e.key)) append(e.key);
+    else if (e.key === 'Enter') calculate();
+    else if (e.key === 'Backspace') backspace();
+    else if (e.key === 'Escape') clearAll();
+  });
+</script> -->
